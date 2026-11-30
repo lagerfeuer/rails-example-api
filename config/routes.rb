@@ -8,6 +8,6 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   #
-  resources :cpu, only: [:index]
-  resources :io, only: [:index]
+  resources :cpu, only: [ :index ]
+  resources :io, only: [ :index ]
 end
