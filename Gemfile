@@ -42,3 +42,9 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 end
+
+gem "yabeda-puma-plugin", "~> 0.9.0"
+gem "yabeda-prometheus", "~> 0.9.1"
+
+gem "rackup", "~> 2.3"
+gem "webrick", "~> 1.9"

@@ -37,3 +37,12 @@ plugin :tmp_restart
 # Specify the PID file. Defaults to tmp/pids/server.pid in development.
 # In other environments, only set the PID file if requested.
 pidfile ENV["PIDFILE"] if ENV["PIDFILE"]
+
+# Puma metrics (backlog, running threads, pool capacity, requests) for Prometheus.
+# The control app feeds the yabeda plugin; the exporter serves /metrics on its own
+# port so it is not exposed through the public listener. The URL is explicit
+# because Thruster sets PORT for Puma, which the exporter would otherwise reuse.
+activate_control_app
+plugin :yabeda
+plugin :yabeda_prometheus
+prometheus_exporter_url "tcp://0.0.0.0:#{ENV.fetch("METRICS_PORT", 9394)}/metrics"
