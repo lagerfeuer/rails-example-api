@@ -44,7 +44,7 @@ group :development, :test do
 end
 
 gem "yabeda-puma-plugin", "~> 0.9.0"
-gem "yabeda-prometheus", "~> 0.9.1"
+gem "yabeda-prometheus", "~> 0.10.0"
 
 gem "rackup", "~> 2.3"
 gem "webrick", "~> 1.9"
